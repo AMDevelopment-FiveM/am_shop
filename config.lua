@@ -18,7 +18,7 @@ local function price(value)
     return math.max(1, math.floor(value * Config.PriceMultiplier + 0.5))
 end
 
--- robberyId = præcist id i kd_storerobbery/config_stores.lua (ingen ekstra ped).
+-- Alle butikker har egne lokale NPC’er. Kasseplaceringer kan tilpasses dit MLO.
 -- ped.pos = vec4(x, y, z, heading), z i samme højde som spillerkoordinater.
 -- Ret ped.pos efter dit MLO; pos er fortsat kundens kasseposition til servervalidering.
 Config.Shops = {
@@ -57,20 +57,20 @@ Config.Shops = {
             { name = 'beer_dignity', price = price(50), label = 'Dignity Beer', section = 'Alkohol', art = 'cola' },
         },
         locations = {
-            { pos = vec3(1135.57678222656, -981.78125, 46.015798187255), district = 'Murrieta Heights', robberyId = 'liquor_elrancho' },
-            { pos = vec3(375.1355, 327.5568, 103.5747), district = 'Vinewood', robberyId = '247_clinton' },
-            { pos = vec3(2555.4856, 383.3025, 108.6312), district = 'Palomino Freeway', robberyId = '247_tataviam' },
-            { pos = vec3(2677.5845, 3282.3970, 55.2495), district = 'Senora Freeway', robberyId = '247_senora' },
-            { pos = vec3(1961.1262, 3742.7837, 32.3521), district = 'Sandy Shores', robberyId = '247_sandy' },
-            { pos = vec3(1166.18151855469, 2709.35327148438, 37.75771484375), district = 'Route 68', robberyId = 'liquor_route68' },
-            { pos = vec3(547.0941, 2669.2288, 42.1649), district = 'Harmony', robberyId = '247_harmony' },
-            { pos = vec3(1730.6620, 6415.8745, 35.0456), district = 'Paleto Bay', robberyId = '247_chiliad' },
-            { pos = vec3(-3243.8250, 1002.4189, 12.8391), district = 'Banham Canyon', robberyId = '247_chumash' },
-            { pos = vec3(-2967.8818359375, 390.78662109375, 14.643314933776), district = 'Banham Canyon', robberyId = 'liquor_greatocean' },
-            { pos = vec3(-3041.3140, 586.1468, 7.9173), district = 'Chumash', robberyId = '247_ineseno' },
-            { pos = vec3(-1486.76574707031, -379.553985595703, 39.763387298584), district = 'Morningwood', robberyId = 'liquor_morningwood' },
-            { pos = vec3(-1223.18127441406, -907.385681152344, 11.926346397399), district = 'Vespucci', robberyId = 'liquor_vespucci' },
-            { pos = vec3(26.6887, -1345.6233, 29.5053), district = 'Strawberry', robberyId = '247_strawberry' },
+            { pos = vec3(1135.57678222656, -981.78125, 46.015798187255), district = 'Murrieta Heights', ped = { model = 'mp_m_shopkeep_01', pos = vec4(1134.20, -982.91, 46.42, 277.24) } },
+            { pos = vec3(375.1355, 327.5568, 103.5747), district = 'Vinewood', ped = { model = 'mp_m_shopkeep_01', pos = vec4(372.66, 326.98, 103.57, 253.73) } },
+            { pos = vec3(2555.4856, 383.3025, 108.6312), district = 'Palomino Freeway', ped = { model = 'mp_m_shopkeep_01', pos = vec4(2556.66, 380.84, 108.62, 356.67) } },
+            { pos = vec3(2677.5845, 3282.3970, 55.2495), district = 'Senora Freeway', ped = { model = 'mp_m_shopkeep_01', pos = vec4(2677.47, 3279.76, 55.24, 335.08) } },
+            { pos = vec3(1961.1262, 3742.7837, 32.3521), district = 'Sandy Shores', ped = { model = 'mp_m_shopkeep_01', pos = vec4(1959.82, 3740.48, 32.34, 301.57) } },
+            { pos = vec3(1166.18151855469, 2709.35327148438, 37.75771484375), district = 'Route 68', ped = { model = 'mp_m_shopkeep_01', pos = vec4(1165.17, 2710.88, 38.16, 179.43) } },
+            { pos = vec3(547.0941, 2669.2288, 42.1649), district = 'Harmony', ped = { model = 'mp_m_shopkeep_01', pos = vec4(549.13, 2670.85, 42.16, 99.39) } },
+            { pos = vec3(1730.6620, 6415.8745, 35.0456), district = 'Paleto Bay', ped = { model = 'mp_m_shopkeep_01', pos = vec4(1728.07, 6415.63, 35.04, 242.95) } },
+            { pos = vec3(-3243.8250, 1002.4189, 12.8391), district = 'Banham Canyon', ped = { model = 'mp_m_shopkeep_01', pos = vec4(-3242.97, 1000.01, 12.83, 357.57) } },
+            { pos = vec3(-2967.8818359375, 390.78662109375, 14.643314933776), district = 'Banham Canyon', ped = { model = 'mp_m_shopkeep_01', pos = vec4(-2966.39, 391.42, 15.04, 87.48) } },
+            { pos = vec3(-3041.3140, 586.1468, 7.9173), district = 'Chumash', ped = { model = 'mp_m_shopkeep_01', pos = vec4(-3039.54, 584.38, 7.91, 17.27) } },
+            { pos = vec3(-1486.76574707031, -379.553985595703, 39.763387298584), district = 'Morningwood', ped = { model = 'mp_m_shopkeep_01', pos = vec4(-1486.59, -377.68, 40.16, 139.51) } },
+            { pos = vec3(-1223.18127441406, -907.385681152344, 11.926346397399), district = 'Vespucci', ped = { model = 'mp_m_shopkeep_01', pos = vec4(-1221.58, -908.15, 12.33, 35.49) } },
+            { pos = vec3(26.6887, -1345.6233, 29.5053), district = 'Strawberry', ped = { model = 'mp_m_shopkeep_01', pos = vec4(24.47, -1346.62, 29.50, 271.66) } },
         },
     },
 
@@ -109,11 +109,11 @@ Config.Shops = {
             { name = 'beer_dignity', price = price(50), label = 'Dignity Beer', section = 'Alkohol', art = 'cola' },
         },
         locations = {
-            { pos = vec3(-48.0340, -1756.4348, 29.4241), district = 'Davis', robberyId = 'ltd_davis' },
-            { pos = vec3(1162.8302, -322.8044, 69.2081), district = 'Mirror Park', robberyId = 'ltd_mirrorpark' },
-            { pos = vec3(1699.3513, 4924.3535, 42.0667), district = 'Grapeseed', robberyId = 'ltd_grapeseed' },
-            { pos = vec3(-1821.7505, 793.1185, 138.1310), district = 'Richman Glen', robberyId = 'ltd_richman' },
-            { pos = vec3(-708.0508, -913.3560, 19.2187), district = 'Little Seoul', robberyId = 'ltd_littleseoul' },
+            { pos = vec3(-48.0340, -1756.4348, 29.4241), district = 'Davis', ped = { model = 'mp_m_shopkeep_01', pos = vec4(-47.02, -1758.23, 29.42, 45.05) } },
+            { pos = vec3(1162.8302, -322.8044, 69.2081), district = 'Mirror Park', ped = { model = 'mp_m_shopkeep_01', pos = vec4(1164.71, -322.94, 69.21, 101.72) } },
+            { pos = vec3(1699.3513, 4924.3535, 42.0667), district = 'Grapeseed', ped = { model = 'mp_m_shopkeep_01', pos = vec4(1697.87, 4922.96, 42.06, 324.71) } },
+            { pos = vec3(-1821.7505, 793.1185, 138.1310), district = 'Richman Glen', ped = { model = 'mp_m_shopkeep_01', pos = vec4(-1820.02, 794.03, 138.09, 135.45) } },
+            { pos = vec3(-708.0508, -913.3560, 19.2187), district = 'Little Seoul', ped = { model = 'mp_m_shopkeep_01', pos = vec4(-706.06, -913.97, 19.22, 88.04) } },
         },
     },
 
@@ -215,19 +215,30 @@ local validThemes = { market=true, gas=true, dollar=true, digital=true, armory=t
 for key, shop in pairs(Config.Shops) do
     assert(validThemes[shop.theme], 'AM Shop: Ugyldigt tema for ' .. key)
     for index, location in ipairs(shop.locations) do
+        local pos = type(location) == 'table' and location.pos or location
+        local ped = type(location) == 'table' and location.ped or nil
+        -- En ny placering uden særskilt NPC får stadig en brugbar butik.
+        ped = ped or { model = 'mp_m_shopkeep_01', pos = vec4(pos.x, pos.y, pos.z, 0.0) }
         Config.Stores[#Config.Stores + 1] = {
             id = key .. ':' .. index,
             shopKey = key,
-            pos = type(location) == 'table' and location.pos or location,
+            pos = pos,
             district = type(location) == 'table' and (location.district or '') or '',
             name = shop.name,
             theme = shop.theme,
-            robberyId = type(location) == 'table' and location.robberyId or nil,
-            ped = type(location) == 'table' and location.ped or nil,
+            ped = ped,
         }
     end
 end
 
 function Config.StoreEnabled(store)
     return Config.Shops[store.shopKey].enabled == true
+end
+
+-- Brug samme validering i klient og server: tæt på kundepositionen eller den
+-- konfigurerede NPC. Ingen afhængighed af andre scripts eller klientens input.
+function Config.NearCheckout(store, coords)
+    local p = store.ped.pos
+    return #(coords - store.pos) <= Config.CheckoutDistance
+        or #(coords - vec3(p.x, p.y, p.z)) <= Config.CheckoutDistance
 end

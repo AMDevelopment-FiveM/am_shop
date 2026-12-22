@@ -6,7 +6,7 @@ lua54 'yes'
 name 'am_shop'
 author 'AM Development'
 description 'Konfigurerbare butikker med indkøbskurv'
-version '2.3.0'
+version '2.3.1'
 
 dependencies { '/onesync', 'es_extended', 'ox_lib', 'ox_inventory', 'ox_target'}
 shared_scripts { '@ox_lib/init.lua', 'config.lua' }

@@ -3,22 +3,8 @@ local targetPaused = false
 local blips = {}
 local targets, ownedPeds = {}, {}
 local targetResource = 'ox_target'
-local robberyResource = 'kd_storerobbery'
-
-local function robberyCashier(store)
-    if GetResourceState(robberyResource) ~= 'started' then return nil end
-    local ok, ped, phase, generation = pcall(function()
-        return exports[robberyResource]:GetShopCashier(store.robberyId)
-    end)
-    if ok and ped and DoesEntityExist(ped) then return ped, phase, generation end
-end
-
 local function available(store, ped)
     if not ped or not DoesEntityExist(ped) or IsPedDeadOrDying(ped, true) then return false end
-    if store.robberyId then
-        local actual, phase = robberyCashier(store)
-        return actual == ped and phase == 'idle'
-    end
     return ownedPeds[store.id] == ped
 end
 
@@ -26,7 +12,7 @@ local function canShop(store, ped)
     local player = PlayerPedId()
     return Config.StoreEnabled(store) and not opened and not opening and not busy
         and not IsEntityDead(player) and not IsPedInAnyVehicle(player, false)
-        and #(GetEntityCoords(player) - store.pos) <= Config.CheckoutDistance
+        and Config.NearCheckout(store, GetEntityCoords(player))
         and available(store, ped)
 end
 
@@ -119,9 +105,9 @@ local function removeTarget(id)
     end
 end
 
-local function setTarget(store, ped, generation)
+local function setTarget(store, ped)
     local old = targets[store.id]
-    if old and old.ped == ped and old.generation == generation then return end
+    if old and old.ped == ped then return end
     removeTarget(store.id)
     if not ped or not DoesEntityExist(ped) or GetResourceState(targetResource) ~= 'started' then return end
     local name = 'am_shop:open:' .. store.id
@@ -137,7 +123,7 @@ local function setTarget(store, ped, generation)
             open(store, data.entity)
         end,
     }})
-    targets[store.id] = { ped = ped, name = name, generation = generation, borrowed = store.robberyId ~= nil }
+    targets[store.id] = { ped = ped, name = name }
 end
 
 local function deleteOwned(id)
@@ -185,7 +171,7 @@ local function spawnOwned(store)
     return ped
 end
 
--- Only stream our own peds. Robbery cashiers remain entirely owned by kd_storerobbery.
+-- Stream NPCs independently for every configured store.
 CreateThread(function()
     while true do
         local pos = GetEntityCoords(PlayerPedId())
@@ -194,11 +180,7 @@ CreateThread(function()
             local dist = #(pos - store.pos)
             if Config.StoreEnabled(store) then
                 nearest = math.min(nearest, dist)
-                if store.robberyId then
-                    local ped, _, generation
-                    if dist <= Config.Peds.despawnDistance then ped, _, generation = robberyCashier(store) end
-                    setTarget(store, ped, generation)
-                elseif store.ped then
+                if store.ped then
                     local ped = ownedPeds[store.id]
                     if ped and (not DoesEntityExist(ped) or IsPedDeadOrDying(ped, true) or dist > Config.Peds.despawnDistance) then
                         deleteOwned(store.id)
@@ -222,7 +204,7 @@ CreateThread(function()
             local player = PlayerPedId()
             local entry = targets[opened.id]
             if IsEntityDead(player) or IsPedInAnyVehicle(player, false)
-                or #(GetEntityCoords(player) - opened.pos) > Config.CheckoutDistance
+                or not Config.NearCheckout(opened, GetEntityCoords(player))
                 or not entry or not available(opened, entry.ped) then
                 close()
             end
@@ -258,13 +240,6 @@ CreateThread(function()
 end)
 
 AddEventHandler('onClientResourceStop', function(name)
-    if name == robberyResource then
-        for id, entry in pairs(targets) do
-            if entry.borrowed then removeTarget(id) end
-        end
-        if opened and opened.robberyId and not busy then close() end
-        return
-    end
     if name == targetResource then
         targetPaused = false
         -- ox_target discards registrations on restart; the stream thread re-adds them.

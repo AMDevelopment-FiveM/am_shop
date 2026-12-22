@@ -29,17 +29,9 @@ local function fail(message, extra)
 end
 
 local function near(id, store)
-    -- Behold den eksisterende afstands-/betalingsvalidering. Et røveri lukker kassen.
-    if store.robberyId then
-        if GetResourceState('kd_storerobbery') ~= 'started' then return false end
-        local ok, available = pcall(function()
-            return exports.kd_storerobbery:IsShopCashierAvailable(store.robberyId)
-        end)
-        if not ok or available ~= true then return false end
-    end
     local ped = GetPlayerPed(id)
     return ped ~= 0 and DoesEntityExist(ped) and GetEntityHealth(ped) > 0 and GetVehiclePedIsIn(ped, false) == 0
-        and #(GetEntityCoords(ped) - store.pos) <= Config.CheckoutDistance
+        and Config.NearCheckout(store, GetEntityCoords(ped))
 end
 
 local function characterId(player)

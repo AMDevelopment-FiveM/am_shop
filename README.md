@@ -1,4 +1,4 @@
-# AM Shop 2.3 – ox_target – FiveM / ESX / ox_inventory
+# AM Shop 2.3.1 – ox_target – FiveM / ESX / ox_inventory
 
 Én resource med seks butikstyper. Samme indkøbskurv, træk og slip, søgning, kontantbetaling (item `money`) og kortbetaling (ESX `bank`) som tidligere. Alle varebilleder læses fra ox_inventory. De fire nye logoer er inkluderet.
 
@@ -11,7 +11,6 @@
 
 ```cfg
 ensure ox_target
-ensure kd_storerobbery
 ensure am_shop
 ```
 
@@ -23,7 +22,7 @@ Alt redigeres i `config.lua` under `Config.Shops`. Hver butik har `enabled`, `na
 
 | Nøgle | Tema | Placeringer |
 |---|---|---:|
-| Supermarked | market | 15 |
+| Supermarked | market | 14 |
 | Tankstation | gas | 5 |
 | DollarPills | dollar | 1 |
 | DigitalDen | digital | 1 |
@@ -43,26 +42,23 @@ Priserne svarer til de tal, du gav i `price(...)`. Da definitionen af den gamle 
 
 ## Blips
 
-`Config.Blips = true` aktiverer alle butikkers blips. Hver butikstype har sit eget sprite-ID, farve, navn og skala, men alle er lagt i den fælles GTA-kategori `Butikker` via `Config.BlipCategory = { id = 12, name = 'Butikker' }`. Hvis en anden resource benytter kategori 12, så vælg et ledigt kategori-ID (12–133); GTA har begrænsninger på antallet af samtidige specialkategorier. Brug `id = 1`, hvis du foretrækker standardgruppering efter butikstype. `blip.enabled = false` skjuler kun blips for den pågældende type.
+`Config.Blips = true` aktiverer alle butikkers blips. Hver butikstype har sit eget sprite-ID, farve, navn og skala, men alle er lagt i den fælles GTA-kategori `Butikker` via `Config.BlipCategory = { id = 1, name = 'Butikker' }`. Hvis en anden resource benytter kategori 12, så vælg et ledigt kategori-ID (12–133); GTA har begrænsninger på antallet af samtidige specialkategorier. Brug `id = 1`, hvis du foretrækker standardgruppering efter butikstype. `blip.enabled = false` skjuler kun blips for den pågældende type.
 
 ## NPC'er og ox_target
 
 Hold venstre ALT nede og vælg **Åbn butik** på NPC'en. Markers, E og ox_lib TextUI er fjernet.
 
-- 19 butikker har `robberyId`, som matcher præcist med `kd_storerobbery/config_stores.lua`. De genbruger røveriets egne lokale cashiers; ingen ekstra NPC. Targets opdateres ved respawn og fjernes, når NPC'en forsvinder. Under røveriet eller mens NPC'en er død, er køb blokeret både på klient og server.
-- 13 butikker har egne peds: 10 våbenbutikker, DigitalDen, Dollar Pills og det ekstra supermarked i Pillbox Hill, som ikke findes i kd_storerobbery. NPC'erne er lokale, streamet efter afstand og fjernes ved resource-stop. Der er ikke ændret på sortiment eller licenskrav.
+- Alle 32 placeringer har lokale NPC'er og deres egne ox_target-muligheder. NPC'er streames efter afstand og fjernes ved resource-stop.
+- Ingen integration med andre butikssystemer er nødvendig. Hvis et andet script stadig spawner NPC'er samme sted, skal du deaktivere dets NPC'er for at undgå dubletter.
 - `Config.Target` styrer label, ikon og targetafstand. `Config.Peds` styrer streaming.
-- `pos` er den eksisterende kundeposition (bruges til blip og serverens afstandskontrol). `ped.pos = vec4(x, y, z, heading)` er NPC'ens position og retning. Z følger spillerkoordinater; client.lua fratrækker 1.0 ved spawn. Hold NPC'en tæt nok på den oprindelige kasse. De egne NPC'ers positioner/retninger er startværdier og skal kontrolleres i dit MLO; de er ikke live-verificeret.
-
-## Installation af integrationen
-
-Erstat både `am_shop` og `kd_storerobbery` med de medfølgende mapper (tag backup først). De to tilføjede exports i `kd_storerobbery` er nødvendige. Sørg for startordenen ovenfor, og genstart serveren. Ingen SQL-ændringer.
+- `pos` er kundens kasseposition. `ped.pos = vec4(x, y, z, heading)` er NPC'ens position og retning. Z følger spillerkoordinater; client.lua fratrækker 1.0 ved spawn. Standardplaceringerne er til GTA's normale butikker og kan tilpasses i dit MLO. Hvis en ny lokation ikke har `ped`, oprettes en standard-NPC ved `pos`.
+- De 19 nye NPC-positioner er baseret på standardbutikkerne i [qb-shops](https://github.com/qbcore-fivem/qb-shops/blob/main/config.lua); alle lokationer skal kontrolleres i spillet.
 
 ## Test i spillet
 
 1. Hold ALT på en 24/7-NPC i Strawberry. Kontrollér at der kun står én NPC, og at **Åbn butik** åbner den eksisterende NUI.
-2. Start et røveri, og kontrollér at købsmuligheden forsvinder. Efter røveriet/respawn skal den komme tilbage.
-3. Test Dollar Pills, DigitalDen, våbenbutikker og ekstra Pillbox-supermarked. Ret eventuelt `ped.pos` i config.lua.
+2. Test også LTD og de øvrige supermarkeder. Forlad området og kom tilbage; NPC og target skal genoprettes.
+3. Test Dollar Pills, DigitalDen, våbenbutikker og Dirt & Grow. Ret eventuelt `ped.pos` i config.lua.
 4. Test køb med kontanter og kort. Kontrollér at afstand, blips og øvrig funktionalitet er uændret.
 
 Browserdemo: åbn `web/index-v22.html?demo=1&theme=market` i en browser. De øvrige temaer er `gas`, `dollar`, `digital`, `armory` og `grow`. Demo foretager ikke rigtige køb.
