@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="50 149 400 400">
+  <defs>
+    <mask id="star-cutout" maskUnits="userSpaceOnUse" x="50" y="149" width="400" height="400">
+      <rect x="50" y="149" width="400" height="400" fill="white"/>
+      <path d="M250 237l27 82h86l-70 51 27 82-70-51-70 51 27-82-70-51h86z" fill="black"/>
+    </mask>
+  </defs>
+  <path fill="#fffdfb" fill-rule="evenodd" d="M54 153h392v392H54zM69 168h362v362H69z"/>
+  <path fill="#fffdfb" d="M171 167h158l50 364H121z" mask="url(#star-cutout)"/>
+</svg>

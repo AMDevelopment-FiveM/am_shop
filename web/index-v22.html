@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>AM Shop</title>
+  <link rel="stylesheet" href="style-v22.css">
+  <script src="app-v22.js" defer></script>
+</head>
+<body>
+  <template id="armory-title">
+    <span class="armory-title"><span>AMMU</span><svg class="armory-title-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l2.7 8.3h8.7l-7 5.1 2.7 8.3-7.1-5.1-7.1 5.1 2.7-8.3-7-5.1h8.7z"/></svg><span>NATION</span></span>
+  </template>
+  <main class="shell" id="shop" hidden aria-labelledby="name">
+    <header class="top">
+      <div class="brand">
+        <div class="brand-mark store-logo" aria-hidden="true"><img id="store-logo" src="assets/store-logo.png" alt=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1.5 12h-17L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3M9 15h6"/><path d="M12 12v6"/></svg></div>
+        <div><h1 id="name">Supermarket</h1><p id="district"></p></div>
+      </div>
+      <button id="close" class="close" aria-label="Luk butik" title="Luk butik (Esc)"><svg class="close-glyph" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8m0-8-8 8"/></svg></button>
+    </header>
+    <div class="layout">
+      <section class="shop-floor">
+        <div class="shelf-title"><div><p id="kicker">HYLDEN</p><h2 id="shelf-title">Varer i butikken</h2></div><p>Træk en vare ned i kurven.</p></div>
+        <div class="toolbar">
+          <div id="filters" class="filters" aria-label="Vareafdelinger"></div>
+          <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m16 16 4 4"/></svg><input id="query" type="search" placeholder="Søg efter varer" aria-label="Søg efter varer"></label>
+        </div>
+        <div id="shelf" class="shelf"></div>
+      </section>
+      <aside class="checkout-row" aria-labelledby="basket-title">
+        <section class="basket" id="drop">
+          <header class="basket-top">
+            <div class="cart-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 3h3l3 13h11l3-9H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg></div>
+            <div><h2 id="basket-title">Indkøbskurv</h2><span class="badge" id="count" aria-live="polite">0 varer</span></div>
+          </header>
+          <div class="basket-content">
+            <div class="drop-area">
+              <div class="basket-image basket-back" aria-hidden="true"></div>
+              <div class="basket-well">
+                <div id="drop-hint" class="drop-hint">Slip varerne her</div>
+                <div id="lines" class="basket-items" role="region" tabindex="0" aria-label="Varer i kurven, rul vandret for flere"></div>
+              </div>
+              <svg class="basket-image basket-face" viewBox="0 0 1774 887" preserveAspectRatio="none" aria-hidden="true">
+                <defs><mask id="basket-vents" maskUnits="userSpaceOnUse" x="0" y="0" width="1774" height="887">
+                  <rect width="1774" height="887" fill="white"/>
+                  <g fill="black"><rect x="281" y="474" width="12" height="60" rx="4"/><rect x="328" y="474" width="14" height="60" rx="4"/><rect x="377" y="474" width="13" height="60" rx="4"/><rect x="424" y="474" width="14" height="60" rx="4"/><rect x="473" y="474" width="13" height="60" rx="4"/><rect x="520" y="474" width="14" height="60" rx="4"/><rect x="568" y="474" width="13" height="60" rx="4"/><rect x="616" y="474" width="13" height="60" rx="4"/><rect x="664" y="474" width="13" height="60" rx="4"/><rect x="711" y="474" width="14" height="60" rx="4"/><rect x="759" y="474" width="13" height="60" rx="4"/><rect x="807" y="474" width="13" height="60" rx="4"/><rect x="854" y="474" width="14" height="60" rx="4"/><rect x="921" y="474" width="12" height="60" rx="4"/><rect x="966" y="474" width="13" height="60" rx="4"/><rect x="1011" y="474" width="13" height="60" rx="4"/><rect x="1057" y="474" width="13" height="60" rx="4"/><rect x="1103" y="474" width="13" height="60" rx="4"/><rect x="1149" y="474" width="13" height="60" rx="4"/><rect x="1196" y="474" width="13" height="60" rx="4"/><rect x="1243" y="474" width="13" height="60" rx="4"/><rect x="1291" y="474" width="13" height="60" rx="4"/><rect x="1339" y="474" width="13" height="60" rx="4"/><rect x="1386" y="474" width="13" height="60" rx="4"/><rect x="1433" y="474" width="13" height="60" rx="4"/><rect x="1481" y="474" width="13" height="60" rx="4"/><rect x="281" y="574" width="13" height="56" rx="4"/><rect x="329" y="574" width="14" height="56" rx="4"/><rect x="377" y="574" width="14" height="56" rx="4"/><rect x="425" y="574" width="14" height="56" rx="4"/><rect x="473" y="574" width="13" height="56" rx="4"/><rect x="521" y="574" width="13" height="56" rx="4"/><rect x="568" y="574" width="14" height="56" rx="4"/><rect x="616" y="574" width="13" height="56" rx="4"/><rect x="663" y="574" width="14" height="56" rx="4"/><rect x="711" y="574" width="13" height="56" rx="4"/><rect x="758" y="574" width="13" height="56" rx="4"/><rect x="806" y="574" width="13" height="56" rx="4"/><rect x="854" y="574" width="13" height="56" rx="4"/><rect x="919" y="574" width="13" height="56" rx="4"/><rect x="964" y="574" width="13" height="56" rx="4"/><rect x="1009" y="574" width="13" height="56" rx="4"/><rect x="1055" y="574" width="13" height="56" rx="4"/><rect x="1101" y="574" width="13" height="56" rx="4"/><rect x="1148" y="574" width="12" height="56" rx="4"/><rect x="1194" y="574" width="13" height="56" rx="4"/><rect x="1242" y="574" width="12" height="56" rx="4"/><rect x="1289" y="574" width="13" height="56" rx="4"/><rect x="1337" y="574" width="13" height="56" rx="4"/><rect x="1385" y="574" width="12" height="56" rx="4"/><rect x="1432" y="574" width="13" height="56" rx="4"/><rect x="1480" y="574" width="12" height="56" rx="4"/><rect x="281" y="674" width="13" height="57" rx="4"/><rect x="329" y="674" width="13" height="57" rx="4"/><rect x="377" y="674" width="13" height="57" rx="4"/><rect x="425" y="674" width="13" height="57" rx="4"/><rect x="473" y="674" width="13" height="57" rx="4"/><rect x="520" y="674" width="13" height="57" rx="4"/><rect x="568" y="674" width="13" height="57" rx="4"/><rect x="615" y="674" width="13" height="57" rx="4"/><rect x="663" y="674" width="13" height="57" rx="4"/><rect x="710" y="674" width="13" height="57" rx="4"/><rect x="757" y="674" width="13" height="57" rx="4"/><rect x="805" y="674" width="13" height="57" rx="4"/><rect x="853" y="674" width="13" height="57" rx="4"/><rect x="917" y="674" width="13" height="57" rx="4"/><rect x="963" y="674" width="13" height="57" rx="4"/><rect x="1009" y="674" width="12" height="57" rx="4"/><rect x="1054" y="674" width="13" height="57" rx="4"/><rect x="1101" y="674" width="13" height="57" rx="4"/><rect x="1147" y="674" width="13" height="57" rx="4"/><rect x="1193" y="674" width="14" height="57" rx="4"/><rect x="1241" y="674" width="13" height="57" rx="4"/><rect x="1289" y="674" width="13" height="57" rx="4"/><rect x="1337" y="674" width="13" height="57" rx="4"/><rect x="1384" y="674" width="13" height="57" rx="4"/><rect x="1432" y="674" width="13" height="57" rx="4"/><rect x="1480" y="674" width="12" height="57" rx="4"/></g>
+                </mask></defs>
+                <image href="assets/basket.png" width="1774" height="887" mask="url(#basket-vents)"/>
+              </svg>
+            </div>
+            <p id="basket-scroll-hint" class="basket-scroll-hint">Brug musehjulet for at se flere varer</p>
+            <div id="cart-list" class="cart-list" aria-label="Oversigt"></div>
+          </div>
+        </section>
+        <div class="payment">
+          <div class="total"><span>I alt</span><strong id="total">$0</strong></div>
+          <div class="payment-actions">
+            <button type="button" class="clear-cart" id="clear" aria-label="Tøm kurv" title="Tøm kurv" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16m-14 0 1 13h10l1-13M9 7V4h6v3m-5 4v5m4-5v5"/></svg></button>
+            <button class="buy" id="buy" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 3h3l3 13h11l3-9H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg><span>Til betaling</span></button>
+          </div>
+          <p class="feedback" id="feedback" role="status" aria-live="polite" hidden></p>
+        </div>
+      </aside>
+    </div>
+    <dialog id="pay-dialog" aria-labelledby="payment-title">
+      <header class="dialog-top">
+        <h2 id="payment-title">Gennemfør køb</h2>
+        <button id="dialog-close" class="close" type="button" aria-label="Luk betaling" autofocus><svg class="close-glyph" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8m0-8-8 8"/></svg></button>
+      </header>
+      <div class="dialog-body">
+        <div class="dialog-total"><span>Beløb</span><strong id="dialog-total">$0</strong></div>
+        <p class="dialog-label">Betalingsmetode</p>
+        <div class="methods" id="methods"></div>
+        <p class="feedback" id="dialog-feedback" role="status" aria-live="polite" hidden></p>
+        <button id="confirm" type="button" class="buy confirm" disabled>Vælg kort eller kontant</button>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>
